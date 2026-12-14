@@ -1,5 +1,12 @@
 # agente_radio — Produção de rádio TJRN
 
+> **Estado da documentação (13/12/2026):** este README contém referências históricas de versões anteriores do pipeline. Os caminhos e comandos abaixo devem ser conferidos contra os arquivos existentes e o estado da estação antes de uso em produção. Na revisão remota, `DECISOES.md` e `PROCEDIMENTO_PADRAO.md`, mencionados neste texto, não foram encontrados na branch padrão; podem existir apenas no checkout local ou em outra revisão. **Não execute ações destrutivas nem sincronização de produção com base somente neste README.**
+>
+> **Atenção ao checkout local:** foi reportado que `E:\\02_Projetos_Trabalho\\Projetos_Ativos\\agente_radio` possui alterações ainda não versionadas. Antes de atualizar, mesclar ou substituir arquivos, faça inventário com `git status` e preserve essas alterações.
+>
+> **Documentação editorial e registros de locução:** [audio_radio](https://github.com/thimacedo/audio_radio). Honcho é memória auxiliar; não é fonte de verdade para o estado dos arquivos.
+
+
 Sistema de produção dos programas **BOLETIM, NJUD e GIRO nas Comarcas**.
 O Drive e verificado automaticamente na inicializacao, incluindo atalhos e
 mudancas de letra. Use `./dev.ps1 ambiente` para consultar o caminho validado.

@@ -128,10 +128,10 @@ DIVISOR/
 │   ├── PLANEJAMENTO_JUL_AGO_2026.md
 │   ├── PRODUCAO.md
 │   └── REGRAS_ORQUESTRACAO.md
-├── DECISOES.md               # regras não negociáveis — ler antes de mexer
-├── PROCEDIMENTO_PADRAO.md    # fluxo oficial v4 — processo único com ciclo fechado
+├── DECISOES.md               # referência histórica; verificar presença no checkout local
+├── PROCEDIMENTO_PADRAO.md    # referência histórica; verificar presença no checkout local
 ├── IDEA.md
-├── AGENTS.md                 # regras do projeto para agentes
+├── AGENTS.md                 # regras de segurança e continuidade para agentes
 ├── NJUDS_VALIDOS.csv
 ├── .env.example              # configuração (copiar → .env, não commitar .env real)
 ├── .gitignore
@@ -250,8 +250,8 @@ Ordem completa: `calibracao_correlacao` → `ancora_vad_forcado` → `janela_sil
 ## Documentação chave
 
 - `CHANGELOG.md` — histórico de mudanças relevantes do projeto (versões, adições, correções, depreciações)
-- `DECISOES.md` — decisões técnicas e regras para evitar reversões silenciosas
-- `PROCEDIMENTO_PADRAO.md` — fluxo oficial v4 (processo único com ciclo fechado)
+- `DECISOES.md` — **referência histórica não encontrada na branch padrão**; procurar no checkout local/histórico antes de usá-la
+- `PROCEDIMENTO_PADRAO.md` — **referência histórica não encontrada na branch padrão**; não presumir conteúdo
 - `docs/REGRAS_ORQUESTRACAO.md` — princípios KISS/YAGNI/DRY e regras de orquestração
 - `docs/PLANEJAMENTO_JUL_AGO_2026.md` — planejamento da produção jul/ago 2026
 - `docs/PRODUCAO.md` — guia de produção

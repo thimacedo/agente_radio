@@ -1,0 +1,81 @@
+{
+  "schema": "radio_portable_candidate_manifest_v1",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "aa7142b1b8844705e36601aa7ac93230960a2fdf1e9ce5011736371ed1c75813",
+      "bytes": 50
+    },
+    {
+      "path": "examples/policy.json",
+      "sha256": "b1e1ec7cfdb1e5561bbc993e7b4b777692d7bd3fc2e1807f7d7a2abde2a09e5f",
+      "bytes": 597
+    },
+    {
+      "path": "examples/stage/receipts/.gitkeep",
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "bytes": 2
+    },
+    {
+      "path": "examples/workspace/proofs/one_editorial.json",
+      "sha256": "b351d65d8036bf7a2c86a4c144a0de4852f09fc91fd0b22dc0f658593fd3f382",
+      "bytes": 694
+    },
+    {
+      "path": "examples/workspace/proofs/one_gate.json",
+      "sha256": "31bc42af8d0f246ce7dfcc937241f133f932c1bda9a1c89379f5b883d2cdf512",
+      "bytes": 1108
+    },
+    {
+      "path": "examples/workspace/proofs/one_preflight.json",
+      "sha256": "ad6b9e945c1d5241e62ef294cfd37986d75024cf62c42866aaff0c9431302b73",
+      "bytes": 885
+    },
+    {
+      "path": "examples/workspace/proofs/one_readback.json",
+      "sha256": "5eb11f142ab660c2a1ab88fd57a5c13aed609952aaed3ab7d0f34ec4a778f8c2",
+      "bytes": 1488
+    },
+    {
+      "path": "examples/workspace/proofs/one_technical.json",
+      "sha256": "bc5a687fabca26058715be9292bb5c42ae8dc0d61fc93e6fe1afdd494f252951",
+      "bytes": 694
+    },
+    {
+      "path": "examples/workspace/receipts/one.json",
+      "sha256": "ce72d6ccd50bba5b1072c7bf376a112f1855b25c6e8f00994b921d4e8421385f",
+      "bytes": 1127
+    },
+    {
+      "path": "fixtures.py",
+      "sha256": "16fe4835f3f4634f5fdc309562d2d47377a0e4f907e02435ce8e9744ab354064",
+      "bytes": 4624
+    },
+    {
+      "path": "make_example.py",
+      "sha256": "e2d40569652c200412ab79949fde0fe70eb051185a8c66a88b95e02166e7fb04",
+      "bytes": 617
+    },
+    {
+      "path": "README.md",
+      "sha256": "595a5380bb705e2cc2238ed54b8d496cb4c29236e025cc540e64c60f0d5642a4",
+      "bytes": 9383
+    },
+    {
+      "path": "reconcile.py",
+      "sha256": "8f4d0e9cdaf796c6fb5224006382bf98665e5921755b1435ecd2801ebd522212",
+      "bytes": 17955
+    },
+    {
+      "path": "test_reconcile.py",
+      "sha256": "8100fcf71ade188604fcc72dc7842206e28da200b4737718c91b184e56bfff1d",
+      "bytes": 9572
+    },
+    {
+      "path": "verify_offline.py",
+      "sha256": "f6c09ff9820c2356862cd50d32285f8489ece3d79c2980155e649bcc8cfd64d2",
+      "bytes": 778
+    }
+  ],
+  "validation": "25 synthetic tests, socket denied in clean copy; independent review pending; no actual data or production claims"
+}

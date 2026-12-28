@@ -1,0 +1,44 @@
+test_approved_receipt_without_readback_does_not_count (test_reconciler_cli.ReconcilerCLI.test_approved_receipt_without_readback_does_not_count) ... ok
+test_boolean_proof_identity_is_not_numeric_identity (test_reconciler_cli.ReconcilerCLI.test_boolean_proof_identity_is_not_numeric_identity) ... ok
+test_consumed_old_sha_not_reusable_as_another_edition_after_replacement (test_reconciler_cli.ReconcilerCLI.test_consumed_old_sha_not_reusable_as_another_edition_after_replacement) ... ok
+test_dry_then_exact_commit_recount_zero (test_reconciler_cli.ReconcilerCLI.test_dry_then_exact_commit_recount_zero) ... ok
+test_duplicate_readback_canonical_matches_blocks (test_reconciler_cli.ReconcilerCLI.test_duplicate_readback_canonical_matches_blocks) ... ok
+test_duplicate_receipt_two_locations_counts_once (test_reconciler_cli.ReconcilerCLI.test_duplicate_receipt_two_locations_counts_once) ... ok
+test_interrupted_atomic_state_lock_blocks_then_restarts (test_reconciler_cli.ReconcilerCLI.test_interrupted_atomic_state_lock_blocks_then_restarts) ... ok
+test_lease_mismatch_in_readback_blocks (test_reconciler_cli.ReconcilerCLI.test_lease_mismatch_in_readback_blocks) ... ok
+test_missing_backup_cannot_replace (test_reconciler_cli.ReconcilerCLI.test_missing_backup_cannot_replace) ... ok
+test_partial_receipt_and_interrupted_state_do_not_create_success (test_reconciler_cli.ReconcilerCLI.test_partial_receipt_and_interrupted_state_do_not_create_success) ... ok
+test_same_audio_sha_distinct_ids_across_editions_is_quarantined (test_reconciler_cli.ReconcilerCLI.test_same_audio_sha_distinct_ids_across_editions_is_quarantined) ... ok
+test_same_id_across_two_items_is_not_two_deliveries (test_reconciler_cli.ReconcilerCLI.test_same_id_across_two_items_is_not_two_deliveries) ... ok
+test_same_id_valid_revision_preserves_count (test_reconciler_cli.ReconcilerCLI.test_same_id_valid_revision_preserves_count) ... ok
+test_same_item_conflicting_master_quarantined (test_reconciler_cli.ReconcilerCLI.test_same_item_conflicting_master_quarantined) ... ok
+test_same_sheet_target_across_items_quarantined (test_reconciler_cli.ReconcilerCLI.test_same_sheet_target_across_items_quarantined) ... ok
+test_self_consistent_forged_cache_cannot_override_pinned_receipt (test_reconciler_cli.ReconcilerCLI.test_self_consistent_forged_cache_cannot_override_pinned_receipt) ... ok
+test_sheet_target_mismatch_blocks (test_reconciler_cli.ReconcilerCLI.test_sheet_target_mismatch_blocks) ... ok
+test_simulated_publish_failure_429_never_counts (test_reconciler_cli.ReconcilerCLI.test_simulated_publish_failure_429_never_counts) ... ok
+test_source_revision_mismatch_with_repin_blocks (test_reconciler_cli.ReconcilerCLI.test_source_revision_mismatch_with_repin_blocks) ... ok
+test_tamper_cached_proof_blocks (test_reconciler_cli.ReconcilerCLI.test_tamper_cached_proof_blocks) ... ok
+test_tamper_trusted_policy_wrong_pin_blocks (test_reconciler_cli.ReconcilerCLI.test_tamper_trusted_policy_wrong_pin_blocks) ... ok
+test_tampered_state_digest_blocks (test_reconciler_cli.ReconcilerCLI.test_tampered_state_digest_blocks) ... ok
+test_active_pid_lease_never_restarts (test_resume_cli.ResumeCLI.test_active_pid_lease_never_restarts) ... ok
+test_alias_proof_cannot_cover_multiple_roles (test_resume_cli.ResumeCLI.test_alias_proof_cannot_cover_multiple_roles) ... ok
+test_backup_target_digest_mismatch_blocks (test_resume_cli.ResumeCLI.test_backup_target_digest_mismatch_blocks) ... ok
+test_boolean_schema_version_is_not_integer (test_resume_cli.ResumeCLI.test_boolean_schema_version_is_not_integer) ... ok
+test_gate_must_link_actual_candidate (test_resume_cli.ResumeCLI.test_gate_must_link_actual_candidate) ... ok
+test_malformed_source_blocks (test_resume_cli.ResumeCLI.test_malformed_source_blocks) ... ok
+test_missing_source_proof_blocks (test_resume_cli.ResumeCLI.test_missing_source_proof_blocks) ... ok
+test_native_live_pid_lock_is_observed_without_dispatch (test_resume_cli.ResumeCLI.test_native_live_pid_lock_is_observed_without_dispatch) ... ok
+test_offline_boundary_denies_socket (test_resume_cli.ResumeCLI.test_offline_boundary_denies_socket) ... ok
+test_provider_429_no_review_or_success_state (test_resume_cli.ResumeCLI.test_provider_429_no_review_or_success_state) ... ok
+test_ready_for_review_never_dispatches (test_resume_cli.ResumeCLI.test_ready_for_review_never_dispatches) ... ok
+test_refresh_cas_and_interrupted_lock (test_resume_cli.ResumeCLI.test_refresh_cas_and_interrupted_lock) ... ok
+test_review_to_simulated_readback_across_both_actual_clis (test_resume_cli.ResumeCLI.test_review_to_simulated_readback_across_both_actual_clis) ... ok
+test_stale_lease_blocks (test_resume_cli.ResumeCLI.test_stale_lease_blocks) ... ok
+test_stale_source_blocks (test_resume_cli.ResumeCLI.test_stale_source_blocks) ... ok
+test_tampered_proof_blocks (test_resume_cli.ResumeCLI.test_tampered_proof_blocks) ... ok
+test_valid_hash_but_source_identity_mismatch_blocks (test_resume_cli.ResumeCLI.test_valid_hash_but_source_identity_mismatch_blocks) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 17.333s
+
+OK

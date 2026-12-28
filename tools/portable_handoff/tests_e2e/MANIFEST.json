@@ -1,0 +1,81 @@
+{
+  "schema": "offline_integration_run_manifest_v1",
+  "status": "PASS_OFFLINE_SYNTHETIC_ONLY",
+  "captured_utc": "2026-12-28T19:38:34.0932105Z",
+  "command": "python -B -m unittest discover -s tests_e2e -p test_*.py -v",
+  "tests": 39,
+  "passed": 39,
+  "failed": 0,
+  "skipped": 0,
+  "elapsed_seconds": 17.333,
+  "resume_tests": 17,
+  "reconciler_tests": 22,
+  "native_pid_test": "PASS using current test PID and isolated lock, no process termination",
+  "real_cli_run": "runpy in clean temporary clone with isolated Python, no socket creation/DNS/connect, hostname introspection only, no subprocesses inside CLI",
+  "actual_provider_operation": "NOT_EXECUTED",
+  "publish_429": "synthetic failure evidence rejected without state commit; no actual retry engine certified",
+  "production_ASR_TTS_Drive_Sheets_E": "NOT_ACCESSED",
+  "known_limits": [
+    "No live provider authentication or data transfer",
+    "No TTS/ASR/publication authorized by test result",
+    "No hostile code sandbox guarantee",
+    "Synthetic evidence acceptance is not proof of real editorial approval",
+    "External policy provenance is a caller responsibility"
+  ],
+  "red_green": [
+    "resume source SHA role mismatch initially READY then BLOCKED",
+    "reconciler cross-item shared Drive ID initially counted2 then RETIDO",
+    "reconciler cross-item same SHA distinct IDs initially counted2 then RETIDO",
+    "reconciler forged self-consistent cache initially accepted then RETIDO",
+    "preprod reported bool proof identity versus integer; independently blocked by current core",
+    "preprod reported consumed old same-ID SHA cross-edition after replacement; independently quarantined and state preserved by current core"
+  ],
+  "files": [
+    {
+      "sha256": "a1918da1833081abdf71b86034345ff9162ac3f88aaf40e1d0fa7e16c2f9b71e",
+      "bytes": 1021,
+      "path": "tests_e2e/offline_entry.py"
+    },
+    {
+      "sha256": "d2a38342580c0baddbdbac4fc04e5df8caf98879f95e6e1b73248b847a2f6b9c",
+      "bytes": 3162,
+      "path": "tests_e2e/harness.py"
+    },
+    {
+      "sha256": "47192d036323030c1dd841a86f25f17ca0e60f82b321ceed202f2f6ffd97599e",
+      "bytes": 5069,
+      "path": "tests_e2e/synthetic_receipts.py"
+    },
+    {
+      "sha256": "11b674e0576f44153f8e72ef789d712c92076460fb4d02d6d5bb7605335f2247",
+      "bytes": 13092,
+      "path": "tests_e2e/test_resume_cli.py"
+    },
+    {
+      "sha256": "64a2e0efa11562e7e2f9363c14f39448c70335de4cc2b21a34d0471df0701ce6",
+      "bytes": 10266,
+      "path": "tests_e2e/test_reconciler_cli.py"
+    },
+    {
+      "sha256": "f2654a5d5763a544f5a09908f2e44e734d0650100d324014392c0149fde2df09",
+      "bytes": 2174,
+      "path": "tests_e2e/README.md"
+    },
+    {
+      "sha256": "1bddccab7bec83485027a0b8f57dee7a076768f247b518924b453a151914c628",
+      "bytes": 5155,
+      "path": "tests_e2e/TEST_RESULTS.txt"
+    },
+    {
+      "sha256": "e3d0007c2372fb0fa668d144f34840b214d03829319575153b5177de0f939a49",
+      "bytes": 16498,
+      "path": "resume/resume.py"
+    },
+    {
+      "sha256": "8f4d0e9cdaf796c6fb5224006382bf98665e5921755b1435ecd2801ebd522212",
+      "bytes": 17955,
+      "path": "reconciler/reconcile.py"
+    }
+  ],
+  "previous_manifest_sha256": "203efe429262682f8770a6f549f8a17d630808cad200b6043e1480ae5acaabce"
+}

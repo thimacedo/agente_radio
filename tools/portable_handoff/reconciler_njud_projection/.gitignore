@@ -1,0 +1,6 @@
+__pycache__/
+demo/
+*.bak
+*.tmp
+*.lock
+state.json

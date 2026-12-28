@@ -1,0 +1,83 @@
+{
+  "schema": "radio_portable_candidate_manifest_v1",
+  "base_core_sha256": "8f4d0e9cdaf796c6fb5224006382bf98665e5921755b1435ecd2801ebd522212",
+  "base_manifest_sha256": "ea2bd60e82e5c83230c1686af987fed5e5be5228d122e5723d980cce73c4912f",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "aa7142b1b8844705e36601aa7ac93230960a2fdf1e9ce5011736371ed1c75813",
+      "bytes": 50
+    },
+    {
+      "path": "examples/policy.json",
+      "sha256": "b1e1ec7cfdb1e5561bbc993e7b4b777692d7bd3fc2e1807f7d7a2abde2a09e5f",
+      "bytes": 597
+    },
+    {
+      "path": "examples/stage/receipts/.gitkeep",
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "bytes": 2
+    },
+    {
+      "path": "examples/workspace/proofs/one_editorial.json",
+      "sha256": "b351d65d8036bf7a2c86a4c144a0de4852f09fc91fd0b22dc0f658593fd3f382",
+      "bytes": 694
+    },
+    {
+      "path": "examples/workspace/proofs/one_gate.json",
+      "sha256": "31bc42af8d0f246ce7dfcc937241f133f932c1bda9a1c89379f5b883d2cdf512",
+      "bytes": 1108
+    },
+    {
+      "path": "examples/workspace/proofs/one_preflight.json",
+      "sha256": "ad6b9e945c1d5241e62ef294cfd37986d75024cf62c42866aaff0c9431302b73",
+      "bytes": 885
+    },
+    {
+      "path": "examples/workspace/proofs/one_readback.json",
+      "sha256": "5eb11f142ab660c2a1ab88fd57a5c13aed609952aaed3ab7d0f34ec4a778f8c2",
+      "bytes": 1488
+    },
+    {
+      "path": "examples/workspace/proofs/one_technical.json",
+      "sha256": "bc5a687fabca26058715be9292bb5c42ae8dc0d61fc93e6fe1afdd494f252951",
+      "bytes": 694
+    },
+    {
+      "path": "examples/workspace/receipts/one.json",
+      "sha256": "ce72d6ccd50bba5b1072c7bf376a112f1855b25c6e8f00994b921d4e8421385f",
+      "bytes": 1127
+    },
+    {
+      "path": "fixtures.py",
+      "sha256": "730d973a98499b178f4ad37967565fc91083fbc09298d7ea8de09a43ea9f9b28",
+      "bytes": 6098
+    },
+    {
+      "path": "make_example.py",
+      "sha256": "70d36e184c8c4e458d697016132a1c35fc95369bf6eb6d3207125da414101db7",
+      "bytes": 810
+    },
+    {
+      "path": "README.md",
+      "sha256": "6234bab73fa026775160a0ab916b3baefd0ef6f071ddf942985534dcc42ee5a5",
+      "bytes": 13945
+    },
+    {
+      "path": "reconcile.py",
+      "sha256": "b143c197380aa76a2cbd29c9eb4932f84f9b47a2f771dbc28ccc337e4e31ffec",
+      "bytes": 21757
+    },
+    {
+      "path": "test_reconcile.py",
+      "sha256": "e65e6c9b85e4174aa440153749ab098f82a36a9eb6ebbfef3a83cae1cd4001c0",
+      "bytes": 16983
+    },
+    {
+      "path": "verify_offline.py",
+      "sha256": "f6c09ff9820c2356862cd50d32285f8489ece3d79c2980155e649bcc8cfd64d2",
+      "bytes": 778
+    }
+  ],
+  "validation": "38 synthetic tests, socket denied in clean copy; optional normalized NJUD D/E with worksheet/date/edition/source binding, no legacy migration/actual data/deployment; independent review pending"
+}

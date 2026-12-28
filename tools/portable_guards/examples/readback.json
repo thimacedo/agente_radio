@@ -1,0 +1,37 @@
+{
+  "uploaded_id": "fixture_id_7",
+  "pre_proof_sha256": "64d513cab93155cdbd88cee5c65c8b894efb7ab0b66e8dbc50c15b687c99ed7d",
+  "file": {
+    "id": "fixture_id_7",
+    "name": "BOLETIM_RADIO_TJRN_18_12_2026_B1__TESTE.mp3",
+    "mimeType": "audio/mpeg",
+    "trashed": false,
+    "parents": [
+      "fixture_id_5"
+    ],
+    "sha256Checksum": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "size": "100"
+  },
+  "destination_pages": [
+    {
+      "parent_id": "fixture_id_5",
+      "request_token": null,
+      "next_token": null,
+      "unfiltered": true,
+      "incompleteSearch": false,
+      "files": [
+        {
+          "id": "fixture_id_7",
+          "name": "BOLETIM_RADIO_TJRN_18_12_2026_B1__TESTE.mp3",
+          "mimeType": "audio/mpeg",
+          "trashed": false,
+          "parents": [
+            "fixture_id_5"
+          ],
+          "sha256Checksum": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "size": "100"
+        }
+      ]
+    }
+  ]
+}

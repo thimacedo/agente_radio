@@ -1,4 +1,6 @@
-# REGAS DE ORQUESTRAÇÃO — Pipeline DIVISO
+# REGRAS DE ORQUESTRAÇÃO — agente_radio
+
+A versão histórica é preservada no Git. Consulte também [START_HERE](https://github.com/thimacedo/audio_radio/blob/main/START_HERE.md). As verificações abaixo são exemplos condicionados ao ambiente real, não comandos universais nem licença para iniciar ou encerrar processos.
 
 ## 1. Princípios (KISS, YAGNI, DRY)
 
@@ -9,8 +11,8 @@
 - Se está funcionando, não mexa.
 
 **YAGNI (You Ain't Gonna Need It):**
-- Não crie heartbeat system, monitor, ou watchdog se um simples `tasklist | findstr` resolve.
-- Não use subagentes para tarefas que `execute_code` resolve em 1 linha.
+- Use verificação leve de processo e do checkpoint; um nome de processo sozinho não prova vínculo, progresso ou saúde.
+- Não use subagentes para tarefas simples que uma ferramenta autorizada resolve diretamente.
 - Não reinicie processos automaticamente — pergunte ao orquestrador primeiro.
 
 **DRY (Don't Repeat Yourself):**
@@ -24,21 +26,13 @@
 
 ### R1 — Processo único
 **Nunca mais de 1 instância do dispatcher rodando.**
-Como verificar:
-```
-tasklist | findstr dispatcher
-```
-Se houver mais de 1, matar todos e reiniciar apenas 1.
+Verifique a identidade do processo por PID, comando, relação pai/filho, lease/lock e checkpoint. Se houver múltiplas instâncias, suspenda novas partidas; identifique o executor legítimo e não interrompa trabalho saudável. Encerre somente um processo específico comprovadamente órfão ou bloqueante, com autorização e procedimento seguro (preferencialmente pausa/encerramento normal). Nunca mate todos os dispatchers ou Python por nome genérico.
 
 ### R2 — Verificação de vida (heartbeat simples)
-A cada 5 minutos, verificar:
-```
-tasklist | findstr dispatcher
-```
-Se não houver dispatcher → reportar ao orquestrador → aguardar decisão.
+Em intervalo adequado, verificar PID vinculado, lock, atividade real e checkpoint, sem leituras repetidas de acervo. Se o executor esperado estiver ausente ou bloqueado, reportar ao orquestrador e aguardar decisão; não reiniciar automaticamente.
 
 ### R3 — Estado persistente é fonte de verdade
-Não confie em logs ou memória. O estado está em:
+O estado persistido e as evidências reais prevalecem sobre logs isolados ou memória. O caminho abaixo é um exemplo histórico relativo, não um default obrigatório; usar apenas a raiz de estado validada:
 ```
 data/processed/PRODUCAO_2026/estado_por_arquivo/*.json
 ```
@@ -60,7 +54,7 @@ Cada subagente DEVE:
 4. NUNCA iniciar processos em background sem confirmar com o orquestrador
 
 ### R5 — Orquestrador decide, subagente executa
-- **Orquestrador (eu):** decide quando iniciar, parar, reiniciar
+- **Orquestrador:** decide quando iniciar, pausar ou reiniciar, respeitando autorização explícita e escopo.
 - **Subagente:** executa exatamente o que foi pedido, nada mais
 - Subagente NÃO reinicia processos sozinho
 - Subagente NÃO muda configurações sozinho
@@ -83,7 +77,7 @@ NUNCA tentar consertar automaticamente.
 ## 3. Protocolo de Resposta Constante
 
 ### Para cada processo longo, o subagente DEVE:
-1. Iniciar o processo em background (`start /B` ou `subprocess.Popen`)
+1. Iniciar processo longo somente se autorizado e após verificação de ambiente, slot e preflight; usar mecanismo adequado ao executor, sem assumir suporte a execução em background.
 2. Reportar o PID
 3. A cada 5 minutos, reportar:
    - Processo ainda está rodando? (PID existe?)
@@ -100,12 +94,10 @@ NUNCA tentar consertar automaticamente.
 
 ---
 
-## 4. Comandos de Verificação (sempre usar estes)
+## 4. Verificações condicionadas ao ambiente
 
-### Verificar se dispatcher está rodando:
-```bash
-tasklist | findstr dispatcher
-```
+### Verificar executor
+Use a ferramenta de inspeção disponível, sem alterar processos. Confirme PID, comando associado, processos pai/filho, lock e evidência de progresso. Uma busca por nome não comprova um executor órfão.
 
 ### Verificar progresso:
 ```python
@@ -118,11 +110,8 @@ for f in glob.glob("data/processed/PRODUCAO_2026/estado_por_arquivo/*.json"):
 print(status)
 ```
 
-### Matar todos os dispatchers:
-```bash
-taskkill /F /IM python.exe /FI "WINDOWTITLE eq *dispatcher*"
-```
-(Cuidado: prefira matar por PID específico)
+### Intervenção seletiva — proibido encerramento em massa
+Não execute `taskkill` por nome genérico/título de janela, nem reinício indiscriminado. Se o processo estiver realmente órfão ou bloqueante, preserve checkpoint e arquivos, confirme PID/comando/vínculo, solicite autorização ao responsável e prefira o encerramento normal ou pausa; só então considere intervenção específica. Nunca interrompa deliberadamente o executor legítimo, serviços de áudio, sincronização ou sistema.
 
 ---
 
@@ -139,4 +128,4 @@ taskkill /F /IM python.exe /FI "WINDOWTITLE eq *dispatcher*"
 
 ---
 
-*v1 — 2026-09-05. Criado após múltiplas falhas de orquestração.*
+*Registro originalmente criado em 2026-09-05; exemplos históricos de processo foram atualizados para procedimentos conservadores e portáveis.*

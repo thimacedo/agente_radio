@@ -1,262 +1,49 @@
-# agente_radio — Produção de rádio TJRN
+# agente_radio — Pipeline operacional de produção de rádio
 
-> **Estado da documentação (13/12/2026):** este README contém referências históricas de versões anteriores do pipeline. Os caminhos e comandos abaixo devem ser conferidos contra os arquivos existentes e o estado da estação antes de uso em produção. Na revisão remota, `DECISOES.md` e `PROCEDIMENTO_PADRAO.md`, mencionados neste texto, não foram encontrados na branch padrão; podem existir apenas no checkout local ou em outra revisão. **Não execute ações destrutivas nem sincronização de produção com base somente neste README.**
->
-> **Atenção ao checkout local:** foi reportado que `E:\\02_Projetos_Trabalho\\Projetos_Ativos\\agente_radio` possui alterações ainda não versionadas. Antes de atualizar, mesclar ou substituir arquivos, faça inventário com `git status` e preserve essas alterações.
->
-> **Documentação editorial e registros de locução:** [audio_radio](https://github.com/thimacedo/audio_radio). Honcho é memória auxiliar; não é fonte de verdade para o estado dos arquivos.
+Este repositório contém o código operacional. O repositório [audio_radio](https://github.com/thimacedo/audio_radio) contém a documentação editorial, os registros agregados e o [guia de retomada para uma nova IA](https://github.com/thimacedo/audio_radio/blob/main/START_HERE.md). Uma cópia do código não reproduz, por si só, o ambiente, as autorizações, os assets, os perfis de voz, as fontes, os manifestos privados ou o estado corrente de uma estação.
 
+## Antes de qualquer execução
 
-Sistema de produção dos programas **BOLETIM, NJUD e GIRO nas Comarcas**.
-O Drive e verificado automaticamente na inicializacao, incluindo atalhos e
-mudancas de letra. Use `./dev.ps1 ambiente` para consultar o caminho validado.
-Veja [descoberta do Drive](docs/DRIVE_AUTOMATICO.md).
-Anteriormente identificado como DIVISOR, no repositório `agente_njud`.
+1. Leia [AGENTS.md](AGENTS.md), [docs/AGENTS.md](docs/AGENTS.md), [regras de orquestração](docs/REGRAS_ORQUESTRACAO.md) e o guia de retomada. Confirme branch, versão e alterações locais com verificação não destrutiva; preserve o checkout existente, dados originais e versões aprovadas. Não faça reset, atualização em massa ou sincronização automática.
+2. Use apenas uma estação/checkout autorizados e saudáveis, com staging isolado. Não assuma letras de unidade, caminhos absolutos, perfil de voz, clones ou credenciais de outra máquina. O acesso aos serviços e à fonte deve ser confirmado separadamente. Não acesse um volume sob alerta de integridade.
+3. Mantenha um executor pesado e um escritor remoto por vez. Recupere o manifesto e recibos vigentes, valide item, fonte, autorização, integridade, vozes e destino. Faça testes/dry-run isolados antes de invocar produção; não inicie serviços ou processo pesado só porque um comando existe.
 
-Repositorio: [thimacedo/agente_radio](https://github.com/thimacedo/agente_radio).
-Checkout base: `E:\02_Projetos_Trabalho\Projetos_Ativos\agente_radio`.
-O nome do repositorio e a pasta local foram migrados em 24/10/2026;
-variaveis `DIVISOR_*` e nomes internos antigos continuam como compatibilidade.
-Veja o [registro da migracao](docs/RENOMEACAO_AGENTE_RADIO.md).
+## Entradas versionadas verificadas
 
-## Ambiente de desenvolvimento e testes
+| Arquivo | Função e limite |
+|---|---|
+| [`dev.ps1`](dev.ps1) | Wrapper Windows/PowerShell para `ambiente`, `check`, `test`, `setup`, `backend`, `pipeline`; usa Python 3.11 do ambiente virtual do projeto. |
+| [`scripts_pipeline/shared/ambiente.py`](scripts_pipeline/shared/ambiente.py) | Diagnóstico do ambiente e descoberta do acervo; não monta volumes ou autoriza publicação. |
+| [`docs/DRIVE_AUTOMATICO.md`](docs/DRIVE_AUTOMATICO.md) | Regras de descoberta dinâmica do Drive e tratamento de indisponibilidade/ambiguidade. |
+| [`scripts_pipeline/njud/controle_producao.py`](scripts_pipeline/njud/controle_producao.py) | Preparação e validação do manifesto de peças de NJUD. |
+| [`scripts_pipeline/montagem_jornais.py`](scripts_pipeline/montagem_jornais.py) | Montagem canônica de candidato de NJUD a partir de manifesto aceito; não autoriza publicação nem escuta/conteúdo. |
+| [`docs/PRODUCAO.md`](docs/PRODUCAO.md) | Guia de produção, sujeito à conferência de versão e entradas reais. |
 
-Use **Python 3.11** e o mesmo `.venv_pipeline` para backend e áudio.
-Na raiz do projeto, em PowerShell:
+O wrapper documenta Python 3.11, as dependências em [`requirements-dev.txt`](requirements-dev.txt), FFmpeg e ffprobe no PATH. O comando `setup` cria/instala dependências e não é uma etapa de diagnóstico: só use quando necessário, em ambiente autorizado. `backend` e `pipeline` podem iniciar processamento; não os invoque automaticamente. Para diagnóstico somente leitura, se o ambiente virtual já estiver disponível e o checkout validado, execute:
 
 ```powershell
-./dev.ps1 setup
-./dev.ps1 check
-./dev.ps1 test
-./dev.ps1 backend
-./dev.ps1 pipeline -m divisor_boletins --help
+./dev.ps1 ambiente
+./dev.ps1 ambiente --obrigatorio
+```
+
+O wrapper invoca `python -m shared.ambiente --json` com o interpretador e `PYTHONPATH` configurados para o checkout; `--obrigatorio` falha quando o acervo não é validado. Ao executar diretamente o módulo, é necessário configurar o mesmo interpretador e import path. O diagnóstico não é autorização de escrita. Para checar dependências ou executar testes em staging isolado, use `./dev.ps1 check` e `./dev.ps1 test` somente após confirmar pré-requisitos e escopo.
+
+## Montagem NJUD — contrato atual
+
+O montador canônico requer `manifesto_producao.json` válido, preparado por `njud.controle_producao`, com política aceita, edição/data explícitas, versão, quatro pares únicos cabeça/corpo em ordem editorial e checksums íntegros. As peças devem estar dentro do lote autorizado; o número da edição deve corresponder à pasta. O limite padrão do manifesto é 300s; valores superiores, até 900s, exigem autorização humana explícita vinculada. O resultado é um candidato versionado, sem sobrescrever versões ou aprovar conteúdo automaticamente. Helpers legados de separação e argumentos de CLI não tornam brutos ou cortes sem manifesto entradas aceitas pelo montador canônico.
+
+A CLI possui os argumentos posicionais `pasta_entrada`, `pasta_saida` e o filtro `--njud`, além de opções técnicas descritas na ajuda. Use caminhos explícitos de entrada preparada e saída isolada, filtro de edição e o manifesto validado; nunca execute sem filtro ou com defaults em um acervo real por suposição. Para consultar a interface, no checkout saudável e após diagnóstico, o wrapper documenta:
+
+```powershell
 ./dev.ps1 pipeline scripts_pipeline/montagem_jornais.py --help
 ```
 
-O wrapper usa o interpretador explícito, fixa a raiz de execução e inclui
-`scripts_pipeline` nos imports, inclusive nos subprocessos do backend.
-Não é necessário ativar o ambiente. Os comandos de backend/pipeline usam
-`data/tmp` para temporários de áudio, respeitando `DIVISOR_TMP` se definido. `requirements-dev.txt` inclui backend,
-pipeline e testes. FFmpeg e ffprobe precisam estar no PATH (instalação externa).
-Para Whisper alternativo, auditoria com SciPy e VAD Silero:
+O wrapper pode preparar um diretório temporário; não é um teste do VoiceStudio, das fontes, da integridade editorial ou das permissões de entrega. Para qualquer candidato real, separar preparação, processamento, gate independente, readback remoto e reconciliação em planilha. Não sincronizar ou publicar por mera conclusão técnica.
 
-```powershell
-./dev.ps1 pipeline -m pip install -r requirements-optional.txt
-```
+## Referências históricas e entradas **não confirmadas**
 
-O carregador Silero usa o modelo incluído no pacote. FFmpeg/pydub fazem a
-leitura de áudio; os extras de I/O do Silero não são necessários ao pipeline.
-As dependências opcionais incluem PyTorch. Whisper pode baixar modelos na primeira execução; use um caminho local em `DIVISOR_WHISPER_MODEL` para o modelo faster-whisper já disponível.
+As versões antigas deste README descreviam árvore `src/`, comandos de dispatcher, monitor, ciclo e sincronização. A revisão da branch padrão não encontrou `src/iniciar_ciclo.py`, `src/sync/drive.py`, `src/orchestration/safe_runner.py`, `src/plan/generator.py`, `src/sync/copy.py`, `src/pipeline/dispatcher.py`, `src/pipeline/monitor.py` nem `teste_ciclo.py` no local citado. Não execute esses comandos nem tente recriar o fluxo por suposição. Os arquivos `DECISOES.md`, `PROCEDIMENTO_PADRAO.md` e `CHANGELOG.md` citados em versões históricas também não foram localizados na branch padrão. Verifique o checkout autorizado ou o histórico para investigação somente leitura; os registros antigos permanecem no histórico Git.
 
-Para simular: `$env:SIMULATE='1'; ./dev.ps1 backend`.
-`DATA_DIR`, `UPLOAD_DIR` e `OUTPUT_DIR` permitem isolar dados de testes.
-O pipeline não é executado pelo setup. Testes unitários não baixam modelos.
-A validação de áudio real deve usar pastas isoladas por `DATA_DIR`, `UPLOAD_DIR`,
-`OUTPUT_DIR` e `DIVISOR_TMP`; nunca sobrescrever as entradas de produção.
+Scripts antigos podem ser shims, placeholders ou ter sido substituídos. A existência de um nome de arquivo não comprova que seja um runner funcional. Os utilitários auxiliares locais utilizados na produção podem não estar versionados; não transfira configurações reais, credenciais, fontes, perfis de voz, logs, comprovantes ou identificadores privados para o Git. Caso as entradas ou provas necessárias não estejam disponíveis, o estado é HOLD.
 
-Avisos conhecidos: pydub usa `audioop` do Python 3.11; Silero/PyTorch usam
-APIs de recursos e TorchScript em descontinuação. Não há filtros que ocultem
-esses avisos. FastAPI usa `lifespan`, e os testes HTTP incluem `httpx2`.
-O aviso de `audioop` exige avaliar uma migração de pydub antes de Python 3.13.
-
-
-Processa boletins (MP3) em jornais NJUD montados, com corte VAD calibrado,
-transcrição Whisper e montagem por NJUD. Pipeline com ciclo fechado por arquivo
-e estado persistido.
-
-## Onde está tudo
-
-```
-DIVISOR/
-├── src/                      # código canônico (pacotes)
-│   ├── divisor_boletins/     # núcleo: audio, calibração, detecção, montagem, texto, cli, config, log
-│   ├── pipeline/             # dispatcher paralelo, single_process, monitor
-│   ├── audit/                # auditoria (cortes, integridade, relatórios, summaries)
-│   ├── sync/                 # drive.py (única escrita no H:) + copy.py
-│   ├── plan/                 # gerador/allocator/fixer de plano alocação
-│   ├── orchestration/        # safe_runner (compat) + journal_pipeline (placeholder)
-│   ├── config/settings.py    # settings centralizados (.env)
-│   ├── utils/                # logger, error_handler, validator
-│   ├── tools/                # ~50 ferramentas: auditoria, sync, scrapers, padronização, relatórios
-│   ├── dispatcher_paralelo.py
-│   ├── monitor_tempo_real.py
-│   ├── iniciar_ciclo.py      # entry point oficial: mata antigos e inicia
-│   ├── teste_ciclo.py        # teste dirigido de UM boletim
-│   ├── reprocessar_agosto.sh
-│   └── ...
-│
-├── scripts_pipeline/         # scripts complementares (shell + Python)
-│   ├── run_all.sh
-│   ├── run_pipeline.sh
-│   ├── montar.sh
-│   ├── prepare.sh
-│   ├── sync_drive.sh
-│   ├── cleanup.sh
-│   ├── auditoriar.sh
-│   ├── serial_jul_ago.py
-│   ├── serial_jul_ago_v2.py
-│   ├── processor_com_heartbeat.py
-│   ├── processor_v2.py
-│   ├── processor_v3.py
-│   ├── processar_serial.py
-│   ├── processar_serial_tiny.py
-│   ├── processar_subprocess.py
-│   ├── processar_njud_por_njud.py
-│   ├── dispatcher_wrapper.py
-│   ├── orquestrador.py       # ciclo perceber→planejar→agir→adaptar
-│   ├── auditoria.py
-│   ├── auditoria_v2.py
-│   ├── etapa3_auditoria_*.py
-│   ├── montagem_*.py
-│   └── ...
-│
-├── assets/vinhetas/          # VHT_ABERTURA_BOLETIM, VHT_ENCERRAMENTO_*, PASSAGEM_*, etc.
-├── BOLETIM/                # agente de produção (tratamento→edição→montagem)
-│   ├── 03_SET_B1_tratado.mp3
-│   ├── 03_SET_B1_editado.mp3
-│   ├── 03_SET_B1_FINAL.mp3
-│   └── pipeline_log.json
-├── data/                     # dados derivados (não commitado inteiro — veja .gitignore)
-│   ├── plano_alocacao.csv, jornal_njuds.csv, njuds_por_mes.csv, ...
-│   ├── processed/            # cortes CABEÇA/CORPO, estado_por_arquivo/*.json
-│   └── output/               # jornais montados + relatórios
-│
-├── JORNAIS/                  # entrada bruta copiada do Drive (leitura)
-├── BOLETIM/                  # agente de produção (pipeline tratamento→edição→montagem)
-├── logs/                     # backups consolidados, correções, relatórios
-├── docs/
-│   ├── PLANEJAMENTO_JUL_AGO_2026.md
-│   ├── PRODUCAO.md
-│   └── REGRAS_ORQUESTRACAO.md
-├── DECISOES.md               # referência histórica; verificar presença no checkout local
-├── PROCEDIMENTO_PADRAO.md    # referência histórica; verificar presença no checkout local
-├── IDEA.md
-├── AGENTS.md                 # regras de segurança e continuidade para agentes
-├── NJUDS_VALIDOS.csv
-├── .env.example              # configuração (copiar → .env, não commitar .env real)
-├── .gitignore
-└── README.md
-```
-
-## Fluxo principal (v4 — processo único com ciclo fechado por arquivo)
-
-```
-1. Gerar plano:  src/plan/generator.py  ou  src/gerar_plano.py
-      → lê Drive H: (somente leitura) → data/plano_alocacao.csv
-
-2. Copiar boletins:  src/sync/copy.py  ou  src/copiar_boletins.py
-      → JORNAIS/<MES>/<NJUD>/   (validação + backup antes de limpar)
-
-3. Processar:  src/iniciar_ciclo.py <pasta> <saida>
-      → dispatcher_paralelo.py abre N workers (Whisper carregado 1x)
-      → ciclo por arquivo: calibrar → cortar → auditar → classificar motivo
-      → escalar estratégia OU finalizar (estado em estado_por_arquivo/*.json)
-
-4. Sincronizar prontos:  src/sync/drive.py
-      → única escrita permitida no H: (apenas jornais aprovados)
-```
-
-Testes dirigidos de UM boletim (sem multiprocessing):
-
-```bash
-python teste_ciclo.py "<caminho do mp3>" --saida data/teste_ciclo
-```
-
-## Como rodar o dispatcher + monitor (processamento em lote)
-
-```powershell
-# Janela 1 — processamento
-python src/pipeline/dispatcher.py "F:\Projetos\DIVISOR\JORNAIS" ^
-    "F:\Projetos\DIVISOR\data\processed" --max-workers 3
-
-# Janela 2 — monitor em tempo real (só leitura; abrir/fechar à vontade)
-python src/pipeline/monitor.py "F:\Projetos\DIVISOR\data\processed" --intervalo 5 --log
-```
-
-## Montagem de jornais NJUD
-
-Há UM montador canônico: `scripts_pipeline/montagem_jornais.py`. Ele detecta
-sozinho o modo de entrada e aplica o BG da `RECEITA_NJUD.txt` nos dois casos.
-
-```bash
-# Modo bruto: pasta com os 4 MP3s do NJUD (transcreve, separa cabeça/corpo)
-PYTHONPATH=scripts_pipeline .venv_pipeline/Scripts/python.exe \
-    scripts_pipeline/montagem_jornais.py tmp data/output/JORNAIS_FINAL \
-    --roteiro setembro/roteiros_2026-09-03.txt --njud 1951
-
-# Modo cortes prontos: pasta com *_CABECA.mp3 / *_CORPO.mp3
-PYTHONPATH=scripts_pipeline .venv_pipeline/Scripts/python.exe \
-    scripts_pipeline/montagem_jornais.py \
-    data/processed/PRODUCAO_2026/JORNAIS_DIVIDIDOS data/output/JORNAIS_FINAL
-```
-
-Via shell (o subcomando `montar` aceita roteiro como 3º argumento):
-
-```bash
-bash scripts_pipeline/njud/njud_dividir.sh montar <entrada> <saida> [roteiro]
-```
-
-`--njud <num>` filtra um NJUD específico (a pasta de entrada deve ser o
-diretório-pai que contém as pastas/workspaces de NJUD).
-
-Sempre valide o resultado no disco com `ffprobe` — nunca confie no
-"montado com sucesso" impresso pelo script.
-
-## Alternativas deprecadas
-
-Os seguintes scripts foram deprecados em 2026-09-15 e substituídos por shims que emitem aviso em stderr + `exit 1`. Não utilizar em produção. Veja `CHANGELOG.md` e `DECISOES.md` (itens 3, 4, 14, 15) para detalhes.
-
-- `scripts_pipeline/orquestrador.py` → canônico: `src/orchestration/safe_runner.py`
-- `scripts_pipeline/orquestrador_giro_jan2026.py` → canônico: `scripts_pipeline/executar_programa.py`
-- `scripts_pipeline/processor_com_heartbeat.py`, `processor_v2.py`, `processor_v3.py`
-- `scripts_pipeline/processar_serial.py`, `processar_njud_por_njud.py`
-- `scripts_pipeline/dispatcher_wrapper.py`
-- `scripts_pipeline/sync_drive.sh` → canônico: `src/sync/drive.py`
-
-## Regras inegociáveis
-
-- **H: é somente leitura** exceto `src/sync/drive.py` — só copia jornais prontos.
-- **Mês = mês no nome do arquivo**, não da pasta. 1 NJUD = 4 boletins do mês.
-- **Gate por-NJUD**: um jornal só é montado quando TODOS os seus 4 boletins
-  estão `OK` ou `ESGOTADO_ACEITO` — nunca monta com pendência.
-- **Máximo 1 dispatcher + 1 monitor** ativos. `iniciar_ciclo.py` mata os antigos.
-- **Estado persistido** em `data/processed/PRODUCAO_2026/estado_por_arquivo/*.json` —
-  é a fonte de verdade, não logs ou memória.
-- **Agente BOLETIM/**: etapa de pipeline (tratamento→edição→montagem) gravada
-  em `BOLETIM/`. O `gravador_inteligente` utiliza `DIVISOR_WORKSPACE` para apontar
-  para a raiz do DIVISOR. Não executar com CWD errado.
-- Boletins sem NJUD identificável vão para `plano_pendentes_sem_njud.csv` — nunca
-  agrupados por dedução.
-- Corte nunca default 0.0 quando calibração parcial falha (âncora→VAD + log).
-
-## Auditoria
-
-- `src/audit/integrity.py` — integridade do lote
-- `src/audit/individual_cuts.py` — análise física por _CABECA/_CORPO
-- `src/audit/integrity_report.py` + `summaries.py` — relatórios consolidados
-- `scripts_pipeline/auditoria.py` / `auditoria_v2.py` — verificação de cortes, montagem, vinhetas, contexto
-
-Ciclo de reaprendizado por arquivo (cada reprovação gera motivo estruturado):
-
-| Motivo da auditoria | Próxima estratégia |
-|---|---|
-| palavra a 0.00s do início | `ancora_vad_forcado` |
-| palavra colada na borda | `janela_silencio_ampliada` (janela 4000ms) |
-| conectivo isolado no início/fim | `grade_fixa_locucao_estendida` |
-| motivo desconhecido / esgotou tudo | `ESGOTADO` (fila manual) |
-
-Ordem completa: `calibracao_correlacao` → `ancora_vad_forcado` → `janela_silencio_ampliada` → `grade_fixa_locucao_estendida`.
-
-## Documentação chave
-
-- `CHANGELOG.md` — histórico de mudanças relevantes do projeto (versões, adições, correções, depreciações)
-- `DECISOES.md` — **referência histórica não encontrada na branch padrão**; procurar no checkout local/histórico antes de usá-la
-- `PROCEDIMENTO_PADRAO.md` — **referência histórica não encontrada na branch padrão**; não presumir conteúdo
-- `docs/REGRAS_ORQUESTRACAO.md` — princípios KISS/YAGNI/DRY e regras de orquestração
-- `docs/PLANEJAMENTO_JUL_AGO_2026.md` — planejamento da produção jul/ago 2026
-- `docs/PRODUCAO.md` — guia de produção
-
-## Ambiente
-
-Copiar `.env.example` → `.env` e ajustar caminhos (BASE_DIR, BOLETINS_BRUTOS, DIR_OUTPUT,
-DRIVE_SYNC, etc.). Nunca commitar o `.env` real — já está no `.gitignore`.
+Para mais contexto, consulte a [documentação editorial e operacional](https://github.com/thimacedo/audio_radio) e o [histórico da migração de nome](docs/RENOMEACAO_AGENTE_RADIO.md). Não mantenha duas versões independentes das regras de publicação.

@@ -47,3 +47,7 @@ As versões antigas deste README descreviam árvore `src/`, comandos de dispatch
 Scripts antigos podem ser shims, placeholders ou ter sido substituídos. A existência de um nome de arquivo não comprova que seja um runner funcional. Os utilitários auxiliares locais utilizados na produção podem não estar versionados; não transfira configurações reais, credenciais, fontes, perfis de voz, logs, comprovantes ou identificadores privados para o Git. Caso as entradas ou provas necessárias não estejam disponíveis, o estado é HOLD.
 
 Para mais contexto, consulte a [documentação editorial e operacional](https://github.com/thimacedo/audio_radio) e o [histórico da migração de nome](docs/RENOMEACAO_AGENTE_RADIO.md). Não mantenha duas versões independentes das regras de publicação.
+
+## Toolkit opcional para pesquisa, mídia e referências
+
+O [kit portátil de fontes públicas e mídia](tools/open_source_toolkit/README.md) inclui consultas pontuais à BrasilAPI, referências Markdowner, preflight Lua somente leitura e verificação ABNT; é independente do pipeline e não instala componentes na estação. Utilize apenas sob demanda, com dados autorizados e sem bloquear a produção. A documentação informa restrições e testes isolados; não habilita edição/publicação.

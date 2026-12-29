@@ -1,0 +1,8 @@
+{
+  "name": "gg-abnt-reference-check",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "abnt-citation": "1.6.0"
+  }
+}
